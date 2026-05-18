@@ -1,0 +1,45 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h2>ניהול משתמשים</h2>
+    <span class="user-count">{{ users.length }} משתמשים רשומים</span>
+  </div>
+
+  <div class="table-wrapper">
+    <table *ngIf="users.length > 0" class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>שם המשתמש</th>
+          <th>כתובת אימייל</th>
+          <th>תפקיד</th>
+          <th>פעולות ניהול</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td class="id-cell">#{{ user.id }}</td>
+          <td class="name-cell">{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span [class]="'role-badge ' + (user.role == 'admin' ? 'admin' : 'user')">
+              {{ user.role === 'admin' ? 'מנהל מערכת' : 'משתמש רגיל' }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <button (click)="toggleRole(user)" class="btn-action btn-role">
+              שנה ל-{{ user.role === 'admin' ? 'משתמש' : 'מנהל' }}
+            </button>
+            
+            <button (click)="deleteUser(user.id)" class="btn-action btn-delete">
+              <span>מחק</span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="users.length === 0" class="empty-state">
+      <p>טוען נתונים או שלא נמצאו משתמשים...</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+.admin-container {
+    direction: rtl;
+    padding: 30px;
+    background-color: #f8f9fa;
+    min-height: 80vh;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-header h2 {
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.user-count {
+    background: #eef2f7;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+}
+
+.table-wrapper {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.admin-table th {
+    background: #fdfdfd;
+    padding: 18px 20px;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 700;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.admin-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 15px;
+}
+
+.id-cell { font-family: 'Courier New', Courier, monospace; color: #94a3b8; font-weight: bold; }
+.name-cell { font-weight: 700; color: #1e293b; }
+
+
+.actions-cell {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-action {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-role {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #475569;
+}
+
+.btn-role:hover {
+    border-color: #007bff;
+    color: #007bff;
+    background: #f0f7ff;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #fff1f0;
+    color: #cf1322;
+    border-color: #ffa39e;
+}
+
+.btn-delete:hover {
+    background: #ff4d4f;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 77, 79, 0.2);
+}
+
+.empty-state {
+    padding: 60px;
+    text-align: center;
+    color: #94a3b8;
+    font-style: italic;
+}

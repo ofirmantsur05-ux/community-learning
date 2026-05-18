@@ -1,0 +1,47 @@
+<div class="auth-container">
+  <div class="auth-box">
+    <h2>יצירת חשבון חדש</h2>
+    
+    <form #regForm="ngForm" (ngSubmit)="regForm.form.valid && onSubmit()">
+      
+      <div class="form-group">
+        <label>שם מלא</label>
+        <input type="text" [(ngModel)]="user.name" name="name" required #name="ngModel" placeholder="הכנס שם מלא">
+        <small *ngIf="name.invalid && name.touched" style="color: #ff4d4d; font-size: 0.75em; display: block; margin-top: 5px;">
+          * חובה להזין שם
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>אימייל</label>
+        <input type="email" [(ngModel)]="user.email" name="email" required email #email="ngModel" placeholder="example@mail.com">
+        <small *ngIf="email.invalid && email.touched" style="color: #ff4d4d; font-size: 0.75em; display: block; margin-top: 5px;">
+          * אימייל לא תקין
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>סיסמה</label>
+        <input type="password" [(ngModel)]="user.password" name="password" required minlength="6" #pass="ngModel" placeholder="לפחות 6 תווים">
+        <small *ngIf="pass.invalid && pass.touched" style="color: #ff4d4d; font-size: 0.75em; display: block; margin-top: 5px;">
+          * סיסמה חייבת להיות לפחות 6 תווים
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>תחומי עניין</label>
+        <textarea [(ngModel)]="user.interests" name="interests" placeholder="מה מעניין אותך ללמוד?"></textarea>
+      </div>
+
+      <button type="submit" 
+              class="btn-primary" 
+              [disabled]="regForm.invalid" 
+              [style.opacity]="regForm.invalid ? 0.5 : 1"
+              [style.cursor]="regForm.invalid ? 'not-allowed' : 'pointer'">
+        הירשם
+      </button>
+    </form>
+    
+    <p class="auth-footer">כבר יש לך חשבון? <a routerLink="/login" style="color: #007bff; cursor: pointer; text-decoration: underline;">התחבר כאן</a></p>
+  </div>
+</div>

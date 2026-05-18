@@ -1,0 +1,50 @@
+<div class="courses-container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2 style="font-weight: 800; color: #1a1a1a; margin: 0;">הספרייה האישית שלי</h2>
+    <span style="background: #e9ecef; padding: 5px 15px; border-radius: 20px; font-weight: 600; color: #495057;">
+      {{ courses().length }} קורסים שמורים
+    </span>
+  </div>
+
+  <div class="video-grid">
+    <div *ngFor="let course of courses()" class="course-card">
+      
+      <div class="thumbnail-container">
+        <img [src]="course.thumbnail" alt="thumbnail">
+        
+        <div class="difficulty-badge" [ngClass]="{
+          'beginner': course.difficulty === 'Beginner',
+          'intermediate': course.difficulty === 'Intermediate',
+          'advanced': course.difficulty === 'Advanced'
+        }">
+          {{ course.difficulty === 'Beginner' ? 'מתחילים' : (course.difficulty === 'Intermediate' ? 'בינוני' : 'מתקדמים') }}
+        </div>
+      </div>
+
+      <div class="course-content">
+        <h3 class="course-title">{{ course.title }}</h3>
+        
+        <div class="rating-section">
+          <div class="stars">
+            <span *ngFor="let star of getStars(course.quality_score)">{{ star }}</span>
+          </div>
+          <span class="percentage">({{ course.quality_score || 0 }}%)</span>
+        </div>
+
+        <div class="action-buttons">
+          <a [href]="course.url" target="_blank" class="btn-watch">
+            <span>צפייה בשיעור</span>
+          </a>
+          <button (click)="deleteCourse(course.id)" class="btn-delete">
+            <span>מחק</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="courses().length === 0" style="text-align: center; padding: 100px 0;">
+    <h3 style="color: #adb5bd;">עדיין לא שמרת קורסים...</h3>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<div class="search-page">
+  <header class="search-header">
+    <h1>מה תרצה ללמוד היום?</h1>
+    <div class="search-box">
+      <input 
+        [(ngModel)]="searchQuery" 
+        (keyup.enter)="search()"
+        placeholder="חפש קורס, טכנולוגיה או נושא..." 
+        class="search-input"
+      />
+      <button (click)="search()" class="btn-search">
+        <span>חפש שיעורים</span>
+      </button>
+    </div>
+  </header>
+
+  <div *ngIf="loading" class="loader-container">
+    <div class="spinner"></div>
+    <p>סורק את התכנים הטובים ביותר עבורך...</p>
+  </div>
+
+  <div class="video-grid" *ngIf="!loading && videos().length > 0">
+    <div *ngFor="let video of videos()" class="video-card">
+      
+      <div class="badge-container">
+        <span *ngIf="video.recommendation && video.recommendation !== 'Standard'" class="recommendation-badge">
+          {{ video.recommendation }}
+        </span>
+        
+        <span class="difficulty-badge" [ngClass]="{
+          'beginner': video.difficulty === 'Beginner',
+          'intermediate': video.difficulty === 'Intermediate',
+          'advanced': video.difficulty === 'Advanced'
+        }">
+          {{ video.difficulty === 'Beginner' ? 'מתחילים' : (video.difficulty === 'Intermediate' ? 'בינוני' : 'מתקדמים') }}
+        </span>
+      </div>
+
+      <div class="card-image">
+        <img [src]="video.thumbnail" alt="course thumbnail">
+      </div>
+      
+      <div class="card-content">
+        <h3 class="course-title">{{ video.title }}</h3>
+        
+        <div class="rating-info">
+          <div class="stars">
+            <span *ngFor="let star of getStars(video.quality_score)">{{ star }}</span>
+          </div>
+        </div>
+
+        <p class="description">{{ video.description | slice:0:90 }}...</p>
+        
+        <div class="card-footer">
+          <a [href]="video.url" target="_blank" class="btn-outline">צפייה בשיעור</a>
+          <button (click)="saveCourse(video)" class="btn-primary">שמור קורס</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && videos().length === 0 && hasSearched" class="empty-state">
+    <p>לא מצאנו קורסים שתואמים את החיפוש. נסה מונח אחר?</p>
+  </div>
+</div>

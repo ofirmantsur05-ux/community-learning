@@ -1,0 +1,87 @@
+<div class="community-container" style="direction: rtl; padding: 40px;">
+  <div class="header-section">
+    <h1>קהילת הלמידה שלך</h1>
+    <p>מצאנו סטודנטים עם תחומי עניין דומים לשלך. בואו נלמד יחד!</p>
+  </div>
+
+  <div class="user-settings-card" style="background: #f9f9f9; padding: 20px; border-radius: 15px; margin-bottom: 30px; border: 1px dashed #3498db; text-align: right;">
+    @if (!isEditing) {
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong style="margin-left: 10px;">תחומי העניין שלך:</strong> 
+          <span>{{ currentUser?.interests || 'לא הוגדרו תחומים' }}</span>
+        </div>
+        <button (click)="toggleEdit()" style="background: none; border: 1px solid #3498db; color: #3498db; cursor: pointer; padding: 5px 15px; border-radius: 20px; font-weight: 600;">ערוך תחומים</button>
+      </div>
+    } @else {
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <input [(ngModel)]="newInterests" 
+               placeholder="הכנס תחומי עניין (למשל: java, angular)" 
+               style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #ccc; font-size: 14px;">
+        <button (click)="saveInterests()" style="background: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600;">שמור</button>
+        <button (click)="toggleEdit()" style="background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600;">ביטול</button>
+      </div>
+      <small style="color: #666; margin-top: 8px; display: block;">* השתמש בפסיק ( , ) כדי להפריד בין נושאים שונים</small>
+    }
+  </div>
+
+  <div class="messages-section" style="margin-bottom: 40px; background: #fff; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: right;">
+    <h2 style="border-bottom: 2px solid #f1f1f1; padding-bottom: 10px; color: #2c3e50; margin-bottom: 0;"> הודעות שקיבלתי</h2>
+    
+    <div class="messages-scroll-area" style="max-height: 300px; overflow-y: auto; padding-left: 10px; margin-top: 20px;">
+      @if (userMessages && userMessages.length > 0) {
+        <div class="messages-list" style="display: flex; flex-direction: column; gap: 12px;">
+          @for (msg of userMessages; track msg.id) {
+            <div class="message-item" style="padding: 15px; background: #fdfdfd; border-right: 4px solid #3498db; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); margin-left: 5px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong style="color: #3498db;">מאת: {{ msg.sender_name }}</strong>
+                <small style="color: #999; font-size: 11px;">{{ msg.sent_at | date:'dd/MM/yyyy HH:mm' }}</small>
+              </div>
+              <p style="margin: 10px 0 10px; color: #444; line-height: 1.5;">{{ msg.message_text }}</p>
+              
+              <button (click)="replyToMessage(msg)" 
+                      style="background: #f1f1f1; border: 1px solid #ddd; padding: 5px 15px; border-radius: 15px; cursor: pointer; font-size: 12px; font-weight: bold; color: #555; display: inline-flex; align-items: center; gap: 5px;">
+                  השב
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <div style="padding: 20px; text-align: center; color: #888;">
+          <p style="font-style: italic;">אין לך הודעות חדשות כרגע.</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="partners-grid">
+    @for (p of partners; track p.id) {
+      <div class="partner-card">
+        <div class="avatar-circle">
+          {{ p.name[0] }} 
+        </div>
+        
+        <h3>{{ p.name }}</h3>
+        
+        <div class="interests-container">
+          @if (p.interests) {
+            @for (interest of p.interests.split(','); track interest) {
+              <span class="chip">{{ interest.trim() }}</span>
+            }
+          }
+        </div>
+
+        <button (click)="contactPartner(p)" class="btn-contact">
+          שלח הודעה לשותף
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (partners.length === 0) {
+    <div class="no-partners" style="text-align: center; margin-top: 50px;">
+      <h3>עדיין לא מצאנו שותפים...</h3>
+      <p>נסה להוסיף תחומי עניין נוספים בפרופיל שלך כדי להרחיב את החיפוש.</p>
+    </div>
+  }
+</div>
